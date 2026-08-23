@@ -1,3 +1,2 @@
 module.exports.customerControllers = require('./customerControllers');
-
-// {customerControllers:  {createCustomer, ..., deleteByIdCustomer}}
+module.exports.phoneControllers = require('./phoneControllers');

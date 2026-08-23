@@ -1,5 +1,5 @@
 const { Router } = require('express');
-const { customerControllers } = require('./../controllers');
+const { customerControllers, phoneControllers } = require('./../controllers');
 const { validation, pagination } = require('../middleware');
 
 // /api/customers
@@ -15,5 +15,8 @@ customersRouter
   .get(customerControllers.getByIdCustomer)
   .patch(customerControllers.updateByIdCustomer)
   .delete(customerControllers.deleteByIdCustomer);
+
+// Розумію, що, можливо, під такий шлях можна було створити окремий роутер, але вирішив залишити тут, адже endpoint всього один.
+customersRouter.route('/:id/phones').get(phoneControllers.getCustomerPhones);
 
 module.exports = customersRouter;

@@ -45,3 +45,39 @@ Content-Type: application/json
 ### 200
 
 GET http://localhost:5000/api/customers?page=2&results=5
+
+### 
+
+PATCH http://localhost:5000/api/customers/12
+Content-Type: application/json
+
+{
+  "firstName": "Test",
+  "lastName": "Testovych",
+  "email":"mail@mail.com",
+  "tel": "+380123651111"
+}
+
+### 200
+
+DELETE http://localhost:5000/api/customers/12
+
+### 204
+
+GET http://localhost:5000/api/phones?page=2&results=5
+
+### 200
+
+GET http://localhost:5000/api/customers/2/phones
+
+### 200
+
+GET http://localhost:5000/api/customers/2/phones?brand=Samsung
+
+### 200
+
+GET http://localhost:5000/api/customers/1/phones?startDate=2000-12-01&endDate=2024-03-03
+
+### 200
+
+GET http://localhost:5000/api/customers/2/phones?brand=Samsung&startDate=2000-12-01&endDate=2023-03-03
