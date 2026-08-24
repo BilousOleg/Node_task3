@@ -27,12 +27,14 @@ class Phone {
     }
 
     const selectCustomerPhonesQuery = `
-        SELECT p.*
-        FROM phones_to_orders AS ptoo
-        INNER JOIN phones AS p ON p.id = ptoo.phone_id
-        INNER JOIN orders AS o ON o.id = ptoo.order_id
-        WHERE ${conditions.join(' AND ')}
-      `;
+      SELECT p.*
+      FROM phones_to_orders AS ptoo
+      INNER JOIN phones AS p
+        ON p.id = ptoo.phone_id
+      INNER JOIN orders AS o
+        ON o.id = ptoo.order_id
+      WHERE ${conditions.join(' AND ')}
+    `;
 
     const result = await Phone.pool.query(selectCustomerPhonesQuery, values);
 

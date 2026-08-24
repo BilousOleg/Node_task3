@@ -21,6 +21,11 @@ customersRouter
   .delete(customerControllers.deleteByIdCustomer);
 
 // Розумію, що, можливо, під такий шлях можна було створити окремий роутер, але вирішив залишити тут, адже endpoint всього один.
-customersRouter.route('/:id/phones').get(phoneControllers.getCustomerPhones);
+customersRouter
+  .route('/:id/phones')
+  .get(
+    validation.validateCustomerPhonesQuery,
+    phoneControllers.getCustomerPhones
+  );
 
 module.exports = customersRouter;

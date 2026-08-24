@@ -93,3 +93,23 @@ GET http://localhost:5000/api/customers/1/phones?startDate=2000-12-01&endDate=20
 ### 200
 
 GET http://localhost:5000/api/customers/2/phones?brand=Samsung&startDate=2000-12-01&endDate=2023-03-03
+
+### 422
+
+GET http://localhost:5000/api/customers/2/phones?brand=Samsung&startDate=2000-12-01&endDate=1999-03-03
+
+### 422
+
+GET http://localhost:5000/api/customers/2/phones?brand=Samsung&startDate=2000-12-01
+
+### 422
+
+GET http://localhost:5000/api/customers/2/phones?brand=Samsung&endDate=1999-03-03
+
+### 422
+
+GET http://localhost:5000/api/customers/2/phones?brand=Samsung&startDate=abc&endDate=2023-03-03
+
+### 422
+
+GET http://localhost:5000/api/customers/2/phones?brand=Samsung&startDate=2000-12-01&endDate=abc

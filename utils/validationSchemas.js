@@ -38,3 +38,42 @@ module.exports.PAGINATION_VALIDATION_SCHEMA = yup.object({
     .max(100, 'Results must not exceed 100')
     .default(10),
 });
+
+module.exports.CUSTOMER_PHONES_VALIDATION_SCHEMA = yup
+  .object({
+    brand: yup.string().trim().min(1, 'Brand cannot be empty'),
+    startDate: yup.date().typeError('startDate must be a valid date'),
+    endDate: yup.date().typeError('endDate must be a valid date'),
+  })
+  // окрема частина перевірок, яка оброблює весь об'єкт схеми, перевіряючи
+  // відсутність або одночасну наявність і startDate, і endDate (а також порівнює їх)
+  .test('date-range', function (value) {
+    const { startDate, endDate } = value;
+
+    if (!startDate && !endDate) {
+      return true;
+    }
+
+    if (!startDate) {
+      return this.createError({
+        path: 'startDate',
+        message: 'startDate is required when endDate is provided',
+      });
+    }
+
+    if (!endDate) {
+      return this.createError({
+        path: 'endDate',
+        message: 'endDate is required when startDate is provided',
+      });
+    }
+
+    if (endDate < startDate) {
+      return this.createError({
+        path: 'endDate',
+        message: 'endDate must be greater than or equal to startDate',
+      });
+    }
+
+    return true;
+  });

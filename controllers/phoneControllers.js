@@ -17,10 +17,6 @@ module.exports.getCustomerPhones = async (req, res, next) => {
   const { brand, startDate, endDate } = req.query;
 
   try {
-    if ((startDate && !endDate) || (!startDate && endDate)) {
-      return next(createError(400, 'Both startDate and endDate are required'));
-    }
-
     const foundPhones = await Phone.getCustomerPhones(id, {
       brand,
       startDate,
@@ -29,6 +25,6 @@ module.exports.getCustomerPhones = async (req, res, next) => {
 
     res.status(200).send(foundPhones);
   } catch (err) {
-    next(createError(500, 'Server Error'));
+    next(err);
   }
 };
