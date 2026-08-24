@@ -8,7 +8,11 @@ const customersRouter = Router();
 customersRouter
   .route('/')
   .post(validation.validateCustomerOnCreate, customerControllers.createCustomer)
-  .get(pagination.paginateCustomer, customerControllers.getAllCustomers);
+  .get(
+    validation.validatePagination,
+    pagination.paginateEntity,
+    customerControllers.getAllCustomers
+  );
 
 customersRouter
   .route('/:id')

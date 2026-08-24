@@ -66,6 +66,18 @@ DELETE http://localhost:5000/api/customers/12
 
 GET http://localhost:5000/api/phones?page=2&results=5
 
+### 422
+
+GET http://localhost:5000/api/phones?page=2&results=511
+
+### 422
+
+GET http://localhost:5000/api/phones?page=abc&results=5
+
+### 422
+
+GET http://localhost:5000/api/phones?page=2&results=abc
+
 ### 200
 
 GET http://localhost:5000/api/customers/2/phones

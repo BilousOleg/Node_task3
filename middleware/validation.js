@@ -1,5 +1,6 @@
 const {
   CREATE_CUSTOMER_VALIDATION_SCHEMA,
+  PAGINATION_VALIDATION_SCHEMA,
   UPDATE_CUSTOMER_VALIDATION_SCHEMA,
 } = require('../utils/validationSchemas');
 
@@ -8,6 +9,16 @@ module.exports.validateCustomerOnCreate = async (req, res, next) => {
 
   try {
     req.body = await CREATE_CUSTOMER_VALIDATION_SCHEMA.validate(body);
+
+    next();
+  } catch (err) {
+    next(err);
+  }
+};
+
+module.exports.validatePagination = async (req, res, next) => {
+  try {
+    req.query = await PAGINATION_VALIDATION_SCHEMA.validate(req.query);
 
     next();
   } catch (err) {
