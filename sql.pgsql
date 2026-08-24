@@ -22,7 +22,6 @@ VALUES
   ('Ірина', 'Лисенко', 'iryna.lysenko@gmail.com', '+380951234678'),
   ('Богдан', 'Петрук', 'bohdan.petruk@gmail.com', '+380681234999');
 
-
 -- phones 
 CREATE TABLE phones (
   id SERIAL PRIMARY KEY,

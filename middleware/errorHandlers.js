@@ -7,6 +7,15 @@ module.exports.validationErrorHandler = (err, req, res, next) => {
   next(err);
 };
 
+// Вирішив обробляти випадок foreign_key_violation у окремому middleware, а не в контролері
+module.exports.databaseErrorHandler = (err, req, res, next) => {
+  if (err.code === '23503') {
+    return next(createError(409, 'Operation conflicts with related data'));
+  }
+
+  next(err);
+};
+
 module.exports.errorHandler = (err, req, res, next) => {
   if (res.headersSent) {
     return;
