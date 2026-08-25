@@ -46,9 +46,9 @@ Content-Type: application/json
 
 GET http://localhost:5000/api/customers?page=2&results=5
 
-### 
+### 200
 
-PATCH http://localhost:5000/api/customers/12
+PATCH http://localhost:5000/api/customers/1
 Content-Type: application/json
 
 {
@@ -57,6 +57,21 @@ Content-Type: application/json
   "email":"mail@mail.com",
   "tel": "+380123651111"
 }
+
+### 200
+
+PATCH http://localhost:5000/api/customers/1
+Content-Type: application/json
+
+{
+  "firstName": "Tux",
+  "tel": "+380123652222"
+}
+
+### 422
+
+PATCH http://localhost:5000/api/customers/1
+Content-Type: application/json
 
 ### 200
 

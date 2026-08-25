@@ -17,7 +17,10 @@ customersRouter
 customersRouter
   .route('/:id')
   .get(customerControllers.getByIdCustomer)
-  .patch(customerControllers.updateByIdCustomer)
+  .patch(
+    validation.validateCustomerOnUpdate,
+    customerControllers.updateByIdCustomer
+  )
   .delete(customerControllers.deleteByIdCustomer);
 
 // Розумію, що, можливо, під такий шлях можна було створити окремий роутер, але вирішив залишити тут, адже endpoint всього один.

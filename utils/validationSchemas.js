@@ -15,35 +15,43 @@ module.exports.CREATE_CUSTOMER_VALIDATION_SCHEMA = yup.object({
   tel: TEL_VALIDATION_SCHEMA,
 });
 
-module.exports.UPDATE_CUSTOMER_VALIDATION_SCHEMA = yup.object({
-  firstName: NAME_VALIDATION_SCHEMA,
-  lastName: NAME_VALIDATION_SCHEMA,
-  email: EMAIL_VALIDATION_SCHEMA,
-  tel: TEL_VALIDATION_SCHEMA,
-});
+module.exports.UPDATE_CUSTOMER_VALIDATION_SCHEMA = yup
+  .object({
+    firstName: NAME_VALIDATION_SCHEMA,
+    lastName: NAME_VALIDATION_SCHEMA,
+    email: EMAIL_VALIDATION_SCHEMA,
+    tel: TEL_VALIDATION_SCHEMA,
+  })
+  .test(
+    'not-empty',
+    'At least one field must be provided',
+    value => Object.keys(value).length > 0
+  );
+
+const positiveIntegerField = (propertyName, defaultValue) =>
+  yup
+    .number()
+    .typeError(`${propertyName} must be a number`)
+    .integer(`${propertyName} must be an integer`)
+    .min(1, `${propertyName} must be greater than 0`)
+    .default(defaultValue);
 
 module.exports.PAGINATION_VALIDATION_SCHEMA = yup.object({
-  page: yup
-    .number()
-    .typeError('Page must be a number')
-    .integer('Page must be an integer')
-    .min(1, 'Page must be greater than 0')
-    .default(1),
-
-  results: yup
-    .number()
-    .typeError('Results must be a number')
-    .integer('Results must be an integer')
-    .min(1, 'Results must be greater than 0')
-    .max(100, 'Results must not exceed 100')
-    .default(10),
+  page: positiveIntegerField('Page', 1),
+  results: positiveIntegerField('Results', 10).max(
+    100,
+    'Results must not exceed 100'
+  ),
 });
+
+const dateField = propertyName =>
+  yup.date().typeError(`${propertyName} must be a valid date`);
 
 module.exports.CUSTOMER_PHONES_VALIDATION_SCHEMA = yup
   .object({
     brand: yup.string().trim().min(1, 'Brand cannot be empty'),
-    startDate: yup.date().typeError('startDate must be a valid date'),
-    endDate: yup.date().typeError('endDate must be a valid date'),
+    startDate: dateField('startDate'),
+    endDate: dateField('endDate'),
   })
   // окрема частина перевірок, яка оброблює весь об'єкт схеми, перевіряючи
   // відсутність або одночасну наявність і startDate, і endDate (а також порівнює їх)

@@ -1,4 +1,11 @@
 class Customer {
+  static #customerFields = {
+    firstName: 'first_name',
+    lastName: 'last_name',
+    email: 'email',
+    tel: 'tel',
+  };
+
   static async create ({ firstName, lastName, email, tel }) {
     // сформувати запит
     const insertQuery = `
@@ -9,6 +16,7 @@ class Customer {
     const createdCustomer = await Customer.pool.query(insertQuery); // виконати його
     return createdCustomer.rows[0]; // повернути результат
   }
+
   static async getAll ({ limit, offset }) {
     const selectAllQuery = `
         SELECT *
@@ -19,6 +27,7 @@ class Customer {
     const foundCustomers = await Customer.pool.query(selectAllQuery);
     return foundCustomers.rows;
   }
+
   static async getById (id) {
     const selectQuery = `
         SELECT *
@@ -28,25 +37,31 @@ class Customer {
     const foundCustomer = await Customer.pool.query(selectQuery);
     return foundCustomer.rows[0];
   }
-  static async updateById (id, { firstName, lastName, email, tel }) {
+
+  static async updateById (id, data) {
+    const fields = [];
+    const values = [id];
+
+    for (const [key, column] of Object.entries(Customer.#customerFields)) {
+      // Перевірка тільки на undefined, тобто всі інші значення (null, etc.) пройдуть
+      if (data[key] !== undefined) {
+        values.push(data[key]);
+        fields.push(`${column} = $${values.length}`);
+      }
+    }
+
     const updateQuery = `
-        UPDATE customers
-        SET first_name = $1, 
-            last_name = $2, 
-            email = $3, 
-            tel = $4
-        WHERE id = $5
-        RETURNING *
-      `;
-    const updatedCustomer = await Customer.pool.query(updateQuery, [
-      firstName,
-      lastName,
-      email,
-      tel,
-      id,
-    ]);
+      UPDATE customers
+      SET ${fields.join(', ')}
+      WHERE id = $1
+      RETURNING *
+    `;
+
+    const updatedCustomer = await Customer.pool.query(updateQuery, values);
+
     return updatedCustomer.rows[0];
   }
+
   static async deleteById (id) {
     const deleteQuery = `
         DELETE
